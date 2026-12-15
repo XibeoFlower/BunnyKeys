@@ -1,0 +1,76 @@
+{
+  "name": "bunnykeys",
+  "productName": "BunnyKeys",
+  "version": "1.0.0",
+  "description": "BunnyKeys - MIDI player for the Roblox piano. Plays any .mid file by typing QWERTY keys into your game.",
+  "author": "XibeoFlower (BunnyCoder)",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "postinstall": "node decode-assets.js",
+    "start": "node decode-assets.js && electron .",
+    "dist": "node decode-assets.js && electron-builder",
+    "dist:win": "node decode-assets.js && electron-builder --win",
+    "dist:linux": "node decode-assets.js && electron-builder --linux",
+    "dist:mac": "node decode-assets.js && electron-builder --mac"
+  },
+  "dependencies": {
+    "koffi": "^2.9.0"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.bunnycoder.bunnykeys",
+    "productName": "BunnyKeys",
+    "copyright": "Copyright (c) 2026 XibeoFlower",
+    "files": [
+      "main.js",
+      "keysend.js",
+      "store.js",
+      "preload.js",
+      "decode-assets.js",
+      "src/**/*",
+      "build/icon.png",
+      "build/icon.ico",
+      "!src/**/*.b64",
+      "!src/**/*.md"
+    ],
+    "asarUnpack": [
+      "**/node_modules/koffi/**"
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "BunnyKeys-Setup-${version}-${arch}.${ext}"
+    },
+    "mac": {
+      "target": [
+        { "target": "dmg", "arch": ["x64", "arm64"] },
+        { "target": "zip", "arch": ["x64", "arm64"] }
+      ],
+      "icon": "build/icon.png",
+      "identity": null,
+      "category": "public.app-category.music"
+    },
+    "linux": {
+      "target": [
+        { "target": "AppImage", "arch": ["x64"] },
+        { "target": "deb", "arch": ["x64"] }
+      ],
+      "icon": "build/icon.png",
+      "category": "Game",
+      "artifactName": "BunnyKeys-${version}-${arch}.${ext}"
+    }
+  }
+}
